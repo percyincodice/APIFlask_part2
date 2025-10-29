@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import api from './Utils/api'
+import RsaEncryptor from './Utils/RsaEncryptor';
 
 
 function Login() {
@@ -10,12 +11,34 @@ function Login() {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
+  const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+  MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3AKlpKAmjCrmW8ngsMH
+  ppAhCvJVAwPpnhspc8Q0E0QXFTHjBgG569usfhz0MVYIH6YwpruA6+aSayNzGBnO
+  ICGDKsE03ag8rKcwQPtf/s+thr8VqtdghUanw8zBsSa7RqUFMM49A2skMWV1qq6+
+  4jwECuLd7qhH4vFSG6gmMZfbxyPdlhklkWy1oGkyY9PNvA73NlR0VZeyRyEG/Rx6
+  pNSSpVI4DD+vTaJkkMvqi1ktG6LPOXgmBgWZaGl1dovXW4sZEro9B1p/Nz+HJaon
+  Fh+yxgIz7xLObz30ys31xyZpWwNeq4/A3useL0B+kZLVHbn9TQpyvcjKF+u+pih/
+  xwIDAQAB
+  -----END PUBLIC KEY-----`;
+
+  const encryptData = (text_to_encrypt) => {
+    const rsa = new RsaEncryptor(PUBLIC_KEY);
+    const encrypted = rsa.encrypt(text_to_encrypt);
+    console.log('Encrypted:', encrypted);
+    return encrypted;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post('/auth', {
+      let data_user = {
         username,
         password,
+      };
+      const data_user_encrypted = encryptData(JSON.stringify(data_user));
+      console.log('data_user_encrypted', data_user_encrypted)
+      const res = await api.post('/auth/v2', {
+          "data": data_user_encrypted
       });
       console.log("res", res);
       

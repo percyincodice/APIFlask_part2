@@ -14,6 +14,8 @@ import ProtectedRoute from './Utils/ProtectedRoute';
 
 import Layout from './Components/Layout';
 
+import ChangePassword from './Components/ChangePassword';
+
 
 function App() {
   return (
@@ -34,6 +36,8 @@ function App() {
           <Route path='create' element={<CreateUser />} />
           <Route path='edit/:id' element={<UserDetail />} />
         </Route>
+
+        <Route path='change-password' element={<ChangePassword />} />
       </Route>
 
 

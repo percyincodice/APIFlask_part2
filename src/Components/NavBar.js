@@ -8,6 +8,9 @@ function NavBar() {
         localStorage.removeItem("token");
         navigate("/login");
     }
+    const handleChangePassword = () => {
+      navigate("/change-password");
+    }
 
     return (<nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container-fluid">
@@ -26,8 +29,19 @@ function NavBar() {
         </button>
 
         <div className="collapse navbar-collapse justify-content-end" id="mainNavbar">
-          <div className="d-flex">
-            <button className="btn btn-outline-light" onClick={handleLogout}>Cerrar Sesion</button>
+          <div className='dropdown'>
+            <button className='btn btn-outline-light dropdown-toggle'
+            type='button' id="userMenu" data-bs-toggle="dropdown" aria-expanded="false" >
+              Opciones
+            </button>
+            <ul className='dropdown-menu dropdown-menu-end' aria-labelledby="userMenu">
+              <li>
+                <button className='dropdown-item' onClick={handleChangePassword}>Cambiar clave</button>
+              </li>
+              <li>
+                <button className='dropdown-item' onClick={handleLogout}>Cerrar sesion</button>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
